@@ -4239,50 +4239,211 @@ Doubly:
   </div>
 </div><p>Used in: social networks, maps, road networks, dependency graphs.</p><h2>Comparison Table</h2><table><thead><tr><th>Point</th><th>Linear DS</th><th>Non-Linear DS</th></tr></thead><tbody><tr><td>Arrangement</td><td>Sequence</td><td>Hierarchy / connections</td></tr><tr><td>Levels</td><td>One</td><td>Many</td></tr><tr><td>Traversal order</td><td>Fixed (front to back)</td><td>Depends on the structure</td></tr><tr><td>Implementation</td><td>Arrays, linked lists</td><td>Nodes with pointers/edges</td></tr><tr><td>Examples</td><td>Array, stack, queue, linked list</td><td>Tree, BST, graph, heap</td></tr><tr><td>Memory use</td><td>Less</td><td>More (extra pointers/edges)</td></tr></tbody></table><h2>Real-World Examples</h2><table><thead><tr><th>Structure</th><th>Real example</th></tr></thead><tbody><tr><td>Tree</td><td>File system: <code>/home/user/docs</code></td></tr><tr><td>Tree</td><td>HTML DOM: <code>&lt;body&gt; &rarr; &lt;div&gt; &rarr; &lt;p&gt;</code></td></tr><tr><td>Graph</td><td>Social network: users are nodes, friendships are edges</td></tr><tr><td>Graph</td><td>Google Maps: cities are nodes, roads are edges</td></tr></tbody></table><blockquote>Linear structures answer "what is next?". Non-linear structures answer "what is connected to this?" — which is why graphs model real networks so well.</blockquote>` },
       { id: "nlds-02", title: "Trees & Terminology", difficulty: "beginner", time: "5 min", desc: "Root, node, edge, leaf, depth, height, degree and tree types.",
-        content: `<h1>Trees &amp; Terminology</h1><span class="step-badge">Chapter 2</span><p>A <strong>tree</strong> is a non-linear data structure made of <strong>nodes</strong> connected by <strong>edges</strong>, where one node is the <strong>root</strong> and every other node has exactly one parent.</p><h2>Anatomy of a Binary Tree</h2><pre><code>                 (100)   &#8593; level 0
-                /       \\
-             (50)      (150)   &#8593; level 1
-             /   \\      /
-          (30)  (70)  (120)  &#8593; level 2
+        content: `<h1>Trees &amp; Terminology</h1><span class="step-badge">Chapter 2</span><p>A <strong>tree</strong> is a non-linear data structure made of <strong>nodes</strong> connected by <strong>edges</strong>, where one node is the <strong>root</strong> and every other node has exactly one parent.</p>
 
-           root
-          /     \\
-      child   child
-      /  \\      /
-   leaf  leaf  leaf</code></pre><h2>Terms</h2><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Root</td><td>The top node, no parent</td></tr><tr><td>Node</td><td>Stores data + links</td></tr><tr><td>Edge</td><td>The connection between two nodes</td></tr><tr><td>Parent</td><td>Node one level above</td></tr><tr><td>Child</td><td>Node one level below</td></tr><tr><td>Leaf</td><td>Node with no children</td></tr><tr><td>Sibling</td><td>Nodes sharing the same parent</td></tr><tr><td>Subtree</td><td>A node plus all its descendants</td></tr><tr><td>Depth</td><td>Distance from the root to the node</td></tr><tr><td>Height</td><td>Longest path from node down to a leaf</td></tr><tr><td>Degree</td><td>Number of children of a node</td></tr></tbody></table><p>In the tree above, <code>(100)</code> is the root, <code>(30)</code> and <code>(70)</code> are siblings, the bottom nodes are leaves, and the degree of <code>(100)</code> is 2.</p><h2>Binary Tree</h2><p>Every node has <strong>at most two</strong> children, called the <strong>left</strong> and <strong>right</strong> child. This limit of two is what makes binary trees useful — it gives us the index maths for arrays.</p><h2>Types of Binary Trees</h2><pre><code>Full tree          every node has 0 or 2 children
+<h2>Anatomy of a Binary Tree</h2>
+<div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="Binary tree with root 100">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="35" y2="42" />
+      <line x1="50" y1="12" x2="65" y2="42" />
+      <line x1="35" y1="42" x2="25" y2="72" />
+      <line x1="35" y1="42" x2="45" y2="72" />
+      <line x1="65" y1="42" x2="65" y2="72" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">100</div>
+    <div class="ds-node" style="left:35%;top:42%;">50</div>
+    <div class="ds-node" style="left:65%;top:42%;">150</div>
+    <div class="ds-node" style="left:25%;top:72%;">30</div>
+    <div class="ds-node" style="left:45%;top:72%;">70</div>
+    <div class="ds-node" style="left:65%;top:72%;">120</div>
+  </div>
+  <div class="ds-annotations">
+    <div class="ds-annotation">100 — root (level 0)</div>
+    <div class="ds-annotation">50, 150 — level 1</div>
+    <div class="ds-annotation">30, 70, 120 — leaves (level 2)</div>
+  </div>
+</div>
+<p>In the tree above, <code>(100)</code> is the root, <code>(30)</code> and <code>(70)</code> are siblings, the bottom nodes are leaves, and the degree of <code>(100)</code> is 2.</p>
 
-        (1)
-       /   \\
-     (2)   (3)
-    /  \\   /
-  (4)  (5) (6)
+<h2>Terms</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Root</td><td>The top node, no parent</td></tr>
+<tr><td>Node</td><td>Stores data + links</td></tr>
+<tr><td>Edge</td><td>The connection between two nodes</td></tr>
+<tr><td>Parent</td><td>Node one level above</td></tr>
+<tr><td>Child</td><td>Node one level below</td></tr>
+<tr><td>Leaf</td><td>Node with no children</td></tr>
+<tr><td>Sibling</td><td>Nodes sharing the same parent</td></tr>
+<tr><td>Subtree</td><td>A node plus all its descendants</td></tr>
+<tr><td>Level</td><td>Position of a node counted from the root (root = level 0)</td></tr>
+<tr><td>Depth</td><td>Distance from the root to the node</td></tr>
+<tr><td>Height</td><td>Longest path from the node down to a leaf</td></tr>
+<tr><td>Degree</td><td>Number of children of a node</td></tr>
+</tbody></table>
 
-Complete tree       all levels filled except the last,
-                    filled from left to right
+<h2>Binary Tree</h2>
+<p>Every node has at most two children, called the left and right child. This limit of two is what makes binary trees useful: it gives us the index maths for arrays.</p>
 
-        (1)
-       /   \\
-     (2)   (3)
-    /   \\
-  (4)   (5)   &#9656; 6 would go far left, not right
+<h2>Types of Binary Trees</h2>
 
-Perfect tree        every internal node has 2 children
-                    and all leaves are at the same level
+<p><strong>Full tree:</strong> every node has 0 or 2 children</p>
+<div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="Full binary tree">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="35" y2="42" />
+      <line x1="50" y1="12" x2="65" y2="42" />
+      <line x1="35" y1="42" x2="25" y2="72" />
+      <line x1="35" y1="42" x2="45" y2="72" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">1</div>
+    <div class="ds-node" style="left:35%;top:42%;">2</div>
+    <div class="ds-node" style="left:65%;top:42%;">3</div>
+    <div class="ds-node" style="left:25%;top:72%;">4</div>
+    <div class="ds-node" style="left:45%;top:72%;">5</div>
+  </div>
+  <div class="ds-annotations"><div class="ds-annotation">Full tree example</div></div>
+</div>
 
-        (1)
-       /   \\
-     (2)   (3)
-    /  \\  / \\
-  (4)  (5)(6) (7)
+<p><strong>Complete tree:</strong> all levels filled except the last, filled from left to right</p>
+<div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="Complete binary tree">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="35" y2="42" />
+      <line x1="50" y1="12" x2="65" y2="42" />
+      <line x1="35" y1="42" x2="25" y2="72" />
+      <line x1="35" y1="42" x2="45" y2="72" />
+      <line x1="65" y1="42" x2="55" y2="72" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">1</div>
+    <div class="ds-node" style="left:35%;top:42%;">2</div>
+    <div class="ds-node" style="left:65%;top:42%;">3</div>
+    <div class="ds-node" style="left:25%;top:72%;">4</div>
+    <div class="ds-node" style="left:45%;top:72%;">5</div>
+    <div class="ds-node" style="left:55%;top:72%;">6</div>
+  </div>
+  <div class="ds-annotations"><div class="ds-annotation">Complete tree example</div></div>
+</div>
 
-Degenerate tree     every node has only one child
-                    (same as a linked list)
+<p><strong>Perfect tree:</strong> every internal node has 2 children and all leaves are at the same level</p>
+<div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="Perfect binary tree">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="35" y2="42" />
+      <line x1="50" y1="12" x2="65" y2="42" />
+      <line x1="35" y1="42" x2="25" y2="72" />
+      <line x1="35" y1="42" x2="45" y2="72" />
+      <line x1="65" y1="42" x2="55" y2="72" />
+      <line x1="65" y1="42" x2="75" y2="72" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">1</div>
+    <div class="ds-node" style="left:35%;top:42%;">2</div>
+    <div class="ds-node" style="left:65%;top:42%;">3</div>
+    <div class="ds-node" style="left:25%;top:72%;">4</div>
+    <div class="ds-node" style="left:45%;top:72%;">5</div>
+    <div class="ds-node" style="left:55%;top:72%;">6</div>
+    <div class="ds-node" style="left:75%;top:72%;">7</div>
+  </div>
+  <div class="ds-annotations"><div class="ds-annotation">Perfect tree example</div></div>
+</div>
 
-   (1)
-    |
-   (2)
-    |
-   (3)</code></pre><blockquote>Most real trees are a mix of these. A degenerate tree is the worst case — it behaves like a linked list, so the shape of the tree decides how fast it works.</blockquote>` },
+<p><strong>Degenerate tree:</strong> every node has only one child (same as a linked list)</p>
+<div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="Degenerate tree">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="50" y2="42" />
+      <line x1="50" y1="42" x2="50" y2="72" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">1</div>
+    <div class="ds-node" style="left:50%;top:42%;">2</div>
+    <div class="ds-node" style="left:50%;top:72%;">3</div>
+  </div>
+  <div class="ds-annotations"><div class="ds-annotation">Degenerate tree example</div></div>
+</div>
+
+<blockquote>Most real trees are a mix of these. A degenerate tree is the worst case — it behaves like a linked list, so the shape of the tree decides how fast it works.</blockquote>
+
+<h2>Binary Search Tree (BST)</h2>
+<p><em>(from your notes)</em></p>
+<p>A BST is a binary tree where, for every node:</p>
+<ul><li>the left child is always smaller than its root (parent)</li><li>the right child is always greater than its root (parent)</li></ul>
+<div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="BST with root 2">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="35" y2="42" />
+      <line x1="50" y1="12" x2="65" y2="42" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">2</div>
+    <div class="ds-node" style="left:35%;top:42%;">1</div>
+    <div class="ds-node" style="left:65%;top:42%;">3</div>
+  </div>
+  <div class="ds-annotations">
+    <div class="ds-annotation">1 — smaller</div>
+    <div class="ds-annotation">3 — greater</div>
+  </div>
+</div>
+<p><em>(added)</em> The rule applies to the whole left and right subtrees, not only the direct children. Every value in the left subtree is smaller than the node, and every value in the right subtree is greater.</p>
+
+<h3>Finding the smallest and largest value</h3>
+<p>Smallest: keep going left until you reach the last (leftmost) node.</p>
+<p>Largest: keep going right until you reach the last (rightmost) node.</p>
+
+<h3>Levels</h3>
+<div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="Tree levels example">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="35" y2="42" />
+      <line x1="50" y1="12" x2="65" y2="42" />
+      <line x1="35" y1="42" x2="25" y2="72" />
+      <line x1="35" y1="42" x2="45" y2="72" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">10</div>
+    <div class="ds-node" style="left:35%;top:42%;">5</div>
+    <div class="ds-node" style="left:65%;top:42%;">12</div>
+    <div class="ds-node" style="left:25%;top:72%;">2</div>
+    <div class="ds-node" style="left:45%;top:72%;">7</div>
+  </div>
+  <div class="ds-annotations">
+    <div class="ds-annotation">10 — level 0</div>
+    <div class="ds-annotation">5, 12 — level 1</div>
+    <div class="ds-annotation">2, 7 — level 2</div>
+  </div>
+</div>
+
+<h3>Height</h3>
+<div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="Tree height example">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="35" y2="42" />
+      <line x1="50" y1="12" x2="65" y2="42" />
+      <line x1="35" y1="42" x2="25" y2="72" />
+      <line x1="35" y1="42" x2="45" y2="72" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">10</div>
+    <div class="ds-node" style="left:35%;top:42%;">5</div>
+    <div class="ds-node" style="left:65%;top:42%;">12</div>
+    <div class="ds-node" style="left:25%;top:72%;">2</div>
+    <div class="ds-node" style="left:45%;top:72%;">7</div>
+  </div>
+  <div class="ds-annotations">
+    <div class="ds-annotation">10 — height 2</div>
+    <div class="ds-annotation">5 — height 1</div>
+    <div class="ds-annotation">12, 2, 7 — height 0</div>
+  </div>
+</div>
+<p>Formula: <code>H(node) = 1 + max(H(left), H(right))</code></p>
+<p>Your notes say: no child = -1, child = 0. I read this as: a missing (null) child counts as -1, and a leaf has height 0. Please confirm that matches what you meant.</p>
+<p><em>(added)</em> Check with the tree above: leaf 2 has H = 1 + max(-1, -1) = 0, node 5 has H = 1 + max(0, 0) = 1, and root 10 has H = 1 + max(1, 0) = 2. These match your notes.</p>
+
+<h2>Traversals</h2>
+<p>For the tree above (10; left 5 with children 2, 7; right 12):</p>
+<table><thead><tr><th>Traversal</th><th>Order</th><th>Result</th></tr></thead><tbody>
+<tr><td>Inorder</td><td>left → root → right</td><td>2 5 7 10 12</td></tr>
+<tr><td>Preorder</td><td>root → left → right</td><td>10 5 2 7 12</td></tr>
+<tr><td>Postorder</td><td>left → right → root</td><td>2 7 5 12 10</td></tr>
+</tbody></table>
+<p><em>(added)</em> Inorder traversal of a BST always gives the values in sorted order. Your inorder result 2 5 7 10 12 shows this.</p>
+` },
       { id: "nlds-03", title: "Tree Representation in C", difficulty: "beginner", time: "5 min", desc: "Node structure with pointers and the array representation.",
         content: `<h1>Tree Representation in C</h1><span class="step-badge">Chapter 3</span><p>C has no built-in tree, so a tree is built from <strong>self-referencing structures</strong> — a node that points to nodes of the same type.</p><h2>Node Structure</h2><pre><code>struct Node
 {
