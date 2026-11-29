@@ -4158,22 +4158,86 @@ Doubly:
     tags: ["trees", "bst", "graphs", "bfs", "dfs", "data structures"],
     articles: [
       { id: "nlds-01", title: "Introduction to Non-Linear DS", difficulty: "beginner", time: "4 min", desc: "Linear vs non-linear, and where each one is used.",
-        content: `<h1>Introduction to Non-Linear DS</h1><span class="step-badge">Chapter 1</span><p>A <strong>linear</strong> data structure stores elements in a <strong>sequence</strong> — one after another, in one level. A <strong>non-linear</strong> data structure stores elements in <strong>multiple levels</strong> or lets elements connect in more than one way.</p><h2>Linear vs Non-Linear</h2><pre><code>LINEAR (one level)            NON-LINEAR (many levels)
-
-[10] - [20] - [30] - [40]          (50)
-                                    /   \\
-                              (30)     (70)
-                              /  \\     /  \\
-                          (20)  (40) (60)  (80)
-
-Traversal order is fixed      No single order
-Stored in arrays or links     Stored with nodes + pointers/edges</code></pre><h2>Types of Non-Linear Data Structures</h2><h3>1. Trees</h3><pre><code>        A              exactly ONE root
-       / \\             a child has exactly ONE parent
-      B   C            NO cycles
-     / \\
-    D   E</code></pre><p>Used in: file systems, databases (B-trees), HTML DOM, compilers, priority queues.</p><h3>2. Graphs</h3><pre><code>   (1) --- (2)       NO root (or many "sources")
-    |   \\   |        a node can have MANY edges
-   (3) -- (4)         cycles are allowed</code></pre><p>Used in: social networks, maps, road networks, dependency graphs.</p><h2>Comparison Table</h2><table><thead><tr><th>Point</th><th>Linear DS</th><th>Non-Linear DS</th></tr></thead><tbody><tr><td>Arrangement</td><td>Sequence</td><td>Hierarchy / connections</td></tr><tr><td>Levels</td><td>One</td><td>Many</td></tr><tr><td>Traversal order</td><td>Fixed (front to back)</td><td>Depends on the structure</td></tr><tr><td>Implementation</td><td>Arrays, linked lists</td><td>Nodes with pointers/edges</td></tr><tr><td>Examples</td><td>Array, stack, queue, linked list</td><td>Tree, BST, graph, heap</td></tr><tr><td>Memory use</td><td>Less</td><td>More (extra pointers/edges)</td></tr></tbody></table><h2>Real-World Examples</h2><table><thead><tr><th>Structure</th><th>Real example</th></tr></thead><tbody><tr><td>Tree</td><td>File system: <code>/home/user/docs</code></td></tr><tr><td>Tree</td><td>HTML DOM: <code>&lt;body&gt; &rarr; &lt;div&gt; &rarr; &lt;p&gt;</code></td></tr><tr><td>Graph</td><td>Social network: users are nodes, friendships are edges</td></tr><tr><td>Graph</td><td>Google Maps: cities are nodes, roads are edges</td></tr></tbody></table><blockquote>Linear structures answer "what is next?". Non-linear structures answer "what is connected to this?" — which is why graphs model real networks so well.</blockquote>` },
+        content: `<h1>Introduction to Non-Linear DS</h1><span class="step-badge">Chapter 1</span><p>A <strong>linear</strong> data structure stores elements in a <strong>sequence</strong> — one after another, in one level. A <strong>non-linear</strong> data structure stores elements in <strong>multiple levels</strong> or lets elements connect in more than one way.</p><h2>Linear vs Non-Linear</h2><div class="ds-diagram ds-compare">
+  <div class="ds-panel">
+    <div class="ds-panel-title">LINEAR (one level)</div>
+    <div class="ds-linear">
+      <div class="ds-node">10</div>
+      <span class="ds-arrow" aria-hidden="true">→</span>
+      <div class="ds-node">20</div>
+      <span class="ds-arrow" aria-hidden="true">→</span>
+      <div class="ds-node">30</div>
+      <span class="ds-arrow" aria-hidden="true">→</span>
+      <div class="ds-node">40</div>
+    </div>
+    <div class="ds-notes">
+      <div class="ds-note">Traversal order is fixed</div>
+      <div class="ds-note">Stored in arrays or links</div>
+    </div>
+  </div>
+  <div class="ds-panel">
+    <div class="ds-panel-title">NON-LINEAR (many levels)</div>
+    <div class="ds-tree" aria-label="Binary tree with root 50">
+      <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="12" x2="30" y2="42" />
+        <line x1="50" y1="12" x2="70" y2="42" />
+        <line x1="30" y1="42" x2="20" y2="72" />
+        <line x1="30" y1="42" x2="40" y2="72" />
+        <line x1="70" y1="42" x2="60" y2="72" />
+        <line x1="70" y1="42" x2="80" y2="72" />
+      </svg>
+      <div class="ds-node ds-node-root" style="left:50%;top:12%;">50</div>
+      <div class="ds-node" style="left:30%;top:42%;">30</div>
+      <div class="ds-node" style="left:70%;top:42%;">70</div>
+      <div class="ds-node" style="left:20%;top:72%;">20</div>
+      <div class="ds-node" style="left:40%;top:72%;">40</div>
+      <div class="ds-node" style="left:60%;top:72%;">60</div>
+      <div class="ds-node" style="left:80%;top:72%;">80</div>
+    </div>
+    <div class="ds-notes">
+      <div class="ds-note">No single order</div>
+      <div class="ds-note">Stored with nodes + pointers/edges</div>
+    </div>
+  </div>
+</div><h2>Types of Non-Linear Data Structures</h2><h3>1. Trees</h3><div class="ds-diagram ds-tree-diagram">
+  <div class="ds-tree" aria-label="Tree with root A">
+    <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="50" y1="12" x2="35" y2="42" />
+      <line x1="50" y1="12" x2="65" y2="42" />
+      <line x1="35" y1="42" x2="25" y2="72" />
+      <line x1="35" y1="42" x2="45" y2="72" />
+    </svg>
+    <div class="ds-node ds-node-root" style="left:50%;top:12%;">A</div>
+    <div class="ds-node" style="left:35%;top:42%;">B</div>
+    <div class="ds-node" style="left:65%;top:42%;">C</div>
+    <div class="ds-node" style="left:25%;top:72%;">D</div>
+    <div class="ds-node" style="left:45%;top:72%;">E</div>
+  </div>
+  <div class="ds-annotations">
+    <div class="ds-annotation">exactly ONE root</div>
+    <div class="ds-annotation">a child has exactly ONE parent</div>
+    <div class="ds-annotation">NO cycles</div>
+  </div>
+</div><p>Used in: file systems, databases (B-trees), HTML DOM, compilers, priority queues.</p><h3>2. Graphs</h3><div class="ds-diagram ds-graph-diagram">
+  <div class="ds-graph" aria-label="Graph with nodes 1, 2, 3 and 4">
+    <svg class="ds-graph-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="20" y1="20" x2="80" y2="20" />
+      <line x1="20" y1="20" x2="20" y2="80" />
+      <line x1="20" y1="20" x2="80" y2="80" />
+      <line x1="80" y1="20" x2="80" y2="80" />
+      <line x1="20" y1="80" x2="80" y2="80" />
+    </svg>
+    <div class="ds-node ds-graph-node" style="left:20%;top:20%;">1</div>
+    <div class="ds-node ds-graph-node" style="left:80%;top:20%;">2</div>
+    <div class="ds-node ds-graph-node" style="left:20%;top:80%;">3</div>
+    <div class="ds-node ds-graph-node" style="left:80%;top:80%;">4</div>
+  </div>
+  <div class="ds-annotations">
+    <div class="ds-annotation">NO root (or many "sources")</div>
+    <div class="ds-annotation">a node can have MANY edges</div>
+    <div class="ds-annotation">cycles are allowed</div>
+  </div>
+</div><p>Used in: social networks, maps, road networks, dependency graphs.</p><h2>Comparison Table</h2><table><thead><tr><th>Point</th><th>Linear DS</th><th>Non-Linear DS</th></tr></thead><tbody><tr><td>Arrangement</td><td>Sequence</td><td>Hierarchy / connections</td></tr><tr><td>Levels</td><td>One</td><td>Many</td></tr><tr><td>Traversal order</td><td>Fixed (front to back)</td><td>Depends on the structure</td></tr><tr><td>Implementation</td><td>Arrays, linked lists</td><td>Nodes with pointers/edges</td></tr><tr><td>Examples</td><td>Array, stack, queue, linked list</td><td>Tree, BST, graph, heap</td></tr><tr><td>Memory use</td><td>Less</td><td>More (extra pointers/edges)</td></tr></tbody></table><h2>Real-World Examples</h2><table><thead><tr><th>Structure</th><th>Real example</th></tr></thead><tbody><tr><td>Tree</td><td>File system: <code>/home/user/docs</code></td></tr><tr><td>Tree</td><td>HTML DOM: <code>&lt;body&gt; &rarr; &lt;div&gt; &rarr; &lt;p&gt;</code></td></tr><tr><td>Graph</td><td>Social network: users are nodes, friendships are edges</td></tr><tr><td>Graph</td><td>Google Maps: cities are nodes, roads are edges</td></tr></tbody></table><blockquote>Linear structures answer "what is next?". Non-linear structures answer "what is connected to this?" — which is why graphs model real networks so well.</blockquote>` },
       { id: "nlds-02", title: "Trees & Terminology", difficulty: "beginner", time: "5 min", desc: "Root, node, edge, leaf, depth, height, degree and tree types.",
         content: `<h1>Trees &amp; Terminology</h1><span class="step-badge">Chapter 2</span><p>A <strong>tree</strong> is a non-linear data structure made of <strong>nodes</strong> connected by <strong>edges</strong>, where one node is the <strong>root</strong> and every other node has exactly one parent.</p><h2>Anatomy of a Binary Tree</h2><pre><code>                 (100)   &#8593; level 0
                 /       \\
