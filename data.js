@@ -4305,7 +4305,7 @@ Doubly:
   <div class="ds-annotations"><div class="ds-annotation">Full tree example</div></div>
 </div>
 
-<p><strong>Complete tree:</strong> all levels filled except the last, filled from left to right</p>
+<p><strong>Complete binary tree:</strong> all levels filled except the last, filled from left to right</p>
 <div class="ds-diagram ds-tree-diagram">
   <div class="ds-tree" aria-label="Complete binary tree">
     <svg class="ds-tree-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -4322,7 +4322,7 @@ Doubly:
     <div class="ds-node" style="left:45%;top:72%;">5</div>
     <div class="ds-node" style="left:55%;top:72%;">6</div>
   </div>
-  <div class="ds-annotations"><div class="ds-annotation">Complete tree example</div></div>
+  <div class="ds-annotations"><div class="ds-annotation">Complete binary tree example</div></div>
 </div>
 
 <p><strong>Perfect tree:</strong> every internal node has 2 children and all leaves are at the same level</p>
